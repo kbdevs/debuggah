@@ -13,7 +13,7 @@ must open the controls and tap **Start recording** before capture begins.
 | Recorder controls and saved takes | [Panel.swift](Sources/Debuggah/Panel.swift) |
 | Audio, video timestamps, or clip boundaries | [SessionWriter.swift](Sources/Debuggah/SessionWriter.swift) |
 | File storage, deletion, or cache expiry | [Library.swift](Sources/Debuggah/Library.swift) |
-| Mac reader and agent workflow | [review.py](skills/debuggah/scripts/review.py) and [SKILL.md](skills/debuggah/SKILL.md) |
+| Mac reader and agent workflow | [review.py](scripts/review.py) and the [Live review guide](docs/live-review.md) |
 
 Edit [project.yml](Examples/Demo/project.yml) to change the demo project.
 Regenerate it with XcodeGen. Keep generated Xcode projects out of commits.
@@ -55,6 +55,4 @@ and motion usage strings in its built `Info.plist`.
   within each ten-second clip. The local reader copies only closed clips.
 
 For documentation images, use the [demo app](Examples/Demo/README.md) with
-sample data. Check the whole screen for private text. For installer checks,
-run `CODEX_HOME="$(mktemp -d)" ./install-skill.sh` to keep the current Codex
-installation unchanged.
+sample data. Check the whole screen for private text.

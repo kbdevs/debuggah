@@ -1,7 +1,0 @@
-interface:
-  display_name: "Debuggah"
-  short_description: "Add and review local iOS QA recordings"
-  icon_small: "./assets/debuggah.png"
-  icon_large: "./assets/debuggah.png"
-  brand_color: "#FF4A4E"
-  default_prompt: "Use $debuggah to add a tester-controlled QA recording and review it on the paired Mac."

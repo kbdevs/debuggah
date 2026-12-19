@@ -1,20 +1,19 @@
 ![Debuggah. Record your screen, voice, and taps in one iOS demo.](docs/images/debuggah.png)
 
-# Install the Codex skill
+# Install with your coding agent
 
-```sh
-git clone https://github.com/kbdevs/debuggah.git
-cd debuggah
-./install-skill.sh
+Open your iOS app’s repository and paste this prompt into your coding agent.
+
+```text
+Install Debuggah in this iOS app. Follow the setup guide at
+https://github.com/kbdevs/debuggah#add-to-an-app
+
+Enable shake and two-finger hold only in Debug builds for QA.
+Set up microphone access and tap trails. Keep recording and Live
+Review opt-in. Build Debug and Release, check that production has
+no recording controls, and show me how to record and replay a test
+on my iPhone.
 ```
-
-Keep the clone in place. The installer links the [Debuggah skill](skills/debuggah/SKILL.md) into `$CODEX_HOME/skills` or `~/.codex/skills`. Open a new Codex session in your app repository and try one of these requests.
-
-> Use $debuggah to add recording to our QA build. Verify that Release and production backends have no recording controls.
-
-> Use $debuggah to review the attached MP4. Give me the timestamp, gesture, expected behavior, and actual result for each issue.
-
-> Use $debuggah to follow the next 15 minutes of my test on the paired iPhone. Investigate each issue as I describe it. Leave the app running.
 
 ## Try a recording
 
@@ -45,7 +44,9 @@ Tap the timer to save. Leaving the app also stops the recording. Open Debuggah a
 
 You need an iOS 17+ target you can edit and a Swift 6 toolchain. The Swift package has no external dependencies. For React Native or Flutter, use the native iOS host.
 
-1. In Xcode, choose **File → Add Package Dependencies**. Paste `https://github.com/kbdevs/debuggah.git`, select **0.1.0**, and add **Debuggah** to your app target.
+If your project uses a generator, edit its source configuration and regenerate the project. Keep the app’s signing, bundle ID, and deployment target unchanged.
+
+1. Add the **Debuggah** product from `https://github.com/kbdevs/debuggah.git` at version **0.1.0** to your app target. In Xcode, use **File → Add Package Dependencies**.
 2. Add `NSMicrophoneUsageDescription` to the QA build. For example, “Record your voice with the screen during a test.” For shake support, add `NSMotionUsageDescription` with a reason such as “Shake to open recording controls.” The two-finger shortcut works without motion access.
 3. Connect the recorder to one app window. Use your app’s QA environment check for `isQA`. Keep it false for production and unknown backends.
 

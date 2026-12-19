@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import patch
 
 
-SCRIPT = Path(__file__).resolve().parents[1] / "skills/debuggah/scripts/review.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts/review.py"
 SPEC = importlib.util.spec_from_file_location("review", SCRIPT)
 review = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(review)
