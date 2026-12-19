@@ -4,7 +4,7 @@ Record an iOS demo while you talk through it. Debuggah saves a screen recording 
 
 ## Add it to an app
 
-You need an editable iOS 17+ app, Swift 6, and read access to this repository. In Xcode, add `https://github.com/kbdevs/debuggah.git` under **File → Add Package Dependencies**. Select version **0.1.0** and add the **Debuggah** product to the app target. A cross-platform app can use its native iOS host.
+You need an editable iOS 17+ app and Swift 6. In Xcode, add `https://github.com/kbdevs/debuggah.git` under **File → Add Package Dependencies**. Select version **0.1.0** and add the **Debuggah** product to the app target. A cross-platform app can use its native iOS host.
 
 In the QA build, set **Privacy – Microphone Usage Description** (`NSMicrophoneUsageDescription`) to explain how the app records feedback. Set **Privacy – Motion Usage Description** (`NSMotionUsageDescription`) if you want shake to open the controls. The two-finger shortcut works without motion access.
 

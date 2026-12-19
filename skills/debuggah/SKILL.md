@@ -5,7 +5,7 @@ description: Install Debuggah in an iOS app, record a narrated demo with touch t
 
 # Debuggah
 
-Use the iOS 17+ Swift package at https://github.com/kbdevs/debuggah.git. Pin version 0.1.0. Access to the private repository is required. Work in the host app's source. iOS prevents injection into downloaded apps.
+Use the iOS 17+ Swift package at https://github.com/kbdevs/debuggah.git. Pin version 0.1.0. Work in the host app's source. iOS prevents injection into downloaded apps.
 
 ## Connect the app
 
