@@ -1,14 +1,28 @@
 ![Debuggah. Record your screen, voice, and taps in one iOS demo.](docs/images/debuggah.png)
 
-# Debuggah
+# Install the Codex skill
+
+```sh
+git clone https://github.com/kbdevs/debuggah.git
+cd debuggah
+./install-skill.sh
+```
+
+Keep the clone in place. The installer links the [Debuggah skill](skills/debuggah/SKILL.md) into `$CODEX_HOME/skills` or `~/.codex/skills`. Open a new Codex session in your app repository and try one of these requests.
+
+> Use $debuggah to add recording to our QA build. Verify that Release and production backends have no recording controls.
+
+> Use $debuggah to review the attached MP4. Give me the timestamp, gesture, expected behavior, and actual result for each issue.
+
+> Use $debuggah to follow the next 15 minutes of my test on the paired iPhone. Investigate each issue as I describe it. Leave the app running.
+
+## Try a recording
 
 Shake your iPhone, tap **Start recording**, and talk through a bug. Debuggah saves one MP4 with your screen and voice in sync. Blue dots and trails show where you tapped and swiped.
 
 Keep the video on your phone, share a take, or turn on **Live review on Mac** so a developer or coding agent can investigate while you keep testing.
 
-[Try the demo](Examples/Demo/README.md) · [Add to an app](#add-to-an-app) · [Install the Codex skill](#install-the-codex-skill) · [Review on Mac](docs/live-review.md)
-
-## Try a recording
+[Try the demo](Examples/Demo/README.md) · [Add to an app](#add-to-an-app) · [Review on Mac](docs/live-review.md)
 
 <table>
 <tr>
@@ -74,24 +88,6 @@ if isQA, let window {
 Call `Debuggah.uninstall()` when the scene disconnects. A debug menu can call `Debuggah.present()` to open the controls. The tester still starts capture.
 
 The package compiles the recorder only with `DEBUG`. Guard each host import and call. Check that your distribution build omits `DEBUG` and that a Debug build cannot open the controls on a production backend. See the [integration checklist](AGENTS.md#check-an-app-integration).
-
-## Install the Codex skill
-
-The [skill](skills/debuggah/SKILL.md) helps an agent integrate the package, review a video, or follow a test on a paired Mac. The app works without it.
-
-```sh
-git clone https://github.com/kbdevs/debuggah.git
-cd debuggah
-./install-skill.sh
-```
-
-Keep the clone in place. The installer links the skill into `$CODEX_HOME/skills` or `~/.codex/skills`. Open a new Codex session in your app repository and try one of these requests.
-
-> Use $debuggah to add recording to our QA build. Verify that Release and production backends have no recording controls.
-
-> Use $debuggah to review the attached MP4. Give me the timestamp, gesture, expected behavior, and actual result for each issue.
-
-> Use $debuggah to follow the next 15 minutes of my test on the paired iPhone. Investigate each issue as I describe it. Leave the app running.
 
 ## What stays on the device
 
