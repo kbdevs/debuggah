@@ -1,0 +1,14 @@
+.build/
+.swiftpm/
+DerivedData/
+*.xcuserstate
+*.xcodeproj/
+xcuserdata/
+.DS_Store
+__pycache__/
+*.pyc
+*.mp4
+*.caf
+*.mov
+*.xcresult/
+.env

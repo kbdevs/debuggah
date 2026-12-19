@@ -1,0 +1,36 @@
+name: DebuggahDemo
+options:
+  minimumXcodeGenVersion: 2.38.0
+packages:
+  Debuggah:
+    path: ../..
+targets:
+  DebuggahDemo:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - Sources
+    dependencies:
+      - package: Debuggah
+        product: Debuggah
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.kbdevs.DebuggahDemo
+        SWIFT_VERSION: "6.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_CFBundleDisplayName: "Demo Studio"
+      configs:
+        Debug:
+          INFOPLIST_KEY_NSMicrophoneUsageDescription: "Record your voice with the screen during a test."
+          INFOPLIST_KEY_NSMotionUsageDescription: "Shake to open recording controls during a test."
+schemes:
+  DebuggahDemo:
+    build:
+      targets:
+        DebuggahDemo: all
+    run:
+      config: Debug

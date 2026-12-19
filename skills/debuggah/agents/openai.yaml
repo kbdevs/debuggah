@@ -1,0 +1,4 @@
+interface:
+  display_name: "Debuggah"
+  short_description: "Record and review iOS demos and QA feedback"
+  default_prompt: "Use $debuggah to set up a narrated QA pass in this iOS app and review the feedback locally."
