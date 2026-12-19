@@ -1,16 +1,43 @@
+![Debuggah. Record your screen, voice, and taps in one iOS demo.](docs/images/debuggah.png)
+
 # Debuggah
 
-Record an iOS demo while you talk through it. Debuggah saves a screen recording and your microphone audio in one MP4. Blue dots and trails show where you tap and swipe. If you turn on Live review, an agent on your paired Mac can follow the pass in ten-second clips.
+Shake your iPhone, tap **Start recording**, and talk through a bug. Debuggah saves one MP4 with your screen and voice in sync. Blue dots and trails show where you tapped and swiped.
 
-## Add it to an app
+Keep the video on your phone, share a take, or turn on **Live review on Mac** so a developer or coding agent can investigate while you keep testing.
 
-You need an editable iOS 17+ app and Swift 6. In Xcode, add `https://github.com/kbdevs/debuggah.git` under **File → Add Package Dependencies**. Select version **0.1.0** and add the **Debuggah** product to the app target. A cross-platform app can use its native iOS host.
+[Try the demo](Examples/Demo/README.md) · [Add to an app](#add-to-an-app) · [Install the Codex skill](#install-the-codex-skill) · [Review on Mac](docs/live-review.md)
 
-In the QA build, set **Privacy – Microphone Usage Description** (`NSMicrophoneUsageDescription`) to explain how the app records feedback. Set **Privacy – Motion Usage Description** (`NSMotionUsageDescription`) if you want shake to open the controls. The two-finger shortcut works without motion access.
+## Try a recording
+
+<table>
+<tr>
+<td width="33%"><img src="docs/images/demo.png" alt="Demo Studio with a tap counter, swipe card, note field, and drag target"></td>
+<td width="33%"><img src="docs/images/controls.png" alt="Debuggah panel with tap trails on and Live review off"></td>
+<td width="33%"><img src="docs/images/live-review.png" alt="Dark mode with Live review on Mac enabled for this take"></td>
+</tr>
+<tr>
+<td valign="top"><b>1. Open the controls</b><br>Shake the phone or hold two fingers on the app for a second.</td>
+<td valign="top"><b>2. Choose what to show</b><br>Leave touch trails on to show the exact gesture that failed.</td>
+<td valign="top"><b>3. Choose who can follow</b><br>Enable Live review for this take if you want a paired Mac to copy short clips.</td>
+</tr>
+</table>
+
+Tap **Start recording** and approve the iOS prompts. Use test data. Say what you expect just before you tap. If the red timer covers a control, drag it out of the way.
+
+Tap the timer to save. Leaving the app also stops the recording. Open Debuggah again to play, share, or delete the take.
+
+## Add to an app
+
+You need an iOS 17+ target you can edit and a Swift 6 toolchain. The Swift package has no external dependencies. For React Native or Flutter, use the native iOS host.
+
+1. In Xcode, choose **File → Add Package Dependencies**. Paste `https://github.com/kbdevs/debuggah.git`, select **0.1.0**, and add **Debuggah** to your app target.
+2. Add `NSMicrophoneUsageDescription` to the QA build. For example, “Record your voice with the screen during a test.” For shake support, add `NSMotionUsageDescription` with a reason such as “Shake to open recording controls.” The two-finger shortcut works without motion access.
+3. Connect the recorder to one app window. Use your app’s QA environment check for `isQA`. Keep it false for production and unknown backends.
 
 ### SwiftUI
 
-Apply the modifier once to a stable root. Replace `isQA` with your app's environment check. Only enable it for a test backend.
+Apply the modifier once on a stable root view. Replace `ContentView()` with your app’s content.
 
 ```swift
 import SwiftUI
@@ -32,56 +59,50 @@ struct Root: View {
 
 ### UIKit
 
-Add the same guarded import. When your scene connects, install on the app's content window. Call `Debuggah.uninstall()` before switching to a production backend or disconnecting the window.
+Guard the import as above. Call this from your scene delegate after you create the content window and whenever the backend changes.
 
 ```swift
 #if DEBUG
 if isQA, let window {
     Debuggah.install(in: window)
+} else {
+    Debuggah.uninstall()
 }
 #endif
 ```
 
-The recorder supports one active window. A debug menu can also call `Debuggah.present()`. It returns true if the controls opened. The package compiles the recorder only when Swift defines DEBUG. Guard all uses in the host and check the built Release app. Keep DEBUG off in distribution builds.
+Call `Debuggah.uninstall()` when the scene disconnects. A debug menu can call `Debuggah.present()` to open the controls. The tester still starts capture.
 
-## Record a pass
+The package compiles the recorder only with `DEBUG`. Guard each host import and call. Check that your distribution build omits `DEBUG` and that a Debug build cannot open the controls on a production backend. See the [integration checklist](AGENTS.md#check-an-app-integration).
 
-1. Use test data. Shake the phone or hold two fingers down for about a second.
-2. Choose whether to show touches. Leave **Live review on Mac** off for a local video only.
-3. Tap **Start recording** and grant iOS permission. Speak as you test. Drag the red timer if it covers a control.
-4. Tap the timer to finish. Leaving the app also stops the recording. Open the panel to play, share, or delete a take.
+## Install the Codex skill
 
-ReplayKit provides the screen and microphone. The writer ignores app audio. The camera stays off. A microphone can still pick up sound from the speaker. Touch trails cover the installed window. Keyboards, protected video, and system windows may be absent. For best results, keep the phone in one orientation. Other apps that use the microphone or ReplayKit may interrupt capture.
-
-The app keeps each video under Application Support/Debuggah, excluded from backups. The writer requests one-second movie fragments. After a crash, nonempty unfinished files appear as **Interrupted**. An incomplete MP4 may lose its final fragment or fail to play. Keep a copy before attempting recovery. Recording is never crash-proof.
-
-## Install the agent skill
-
-From a local clone, run `./install-skill.sh` once. It links the skill into your Codex skills directory. Keep the clone there. Start a new session and ask, “Use $debuggah to add narrated QA to this app.” The skill also covers reviewing an existing video or following a live session.
-
-## Review on a paired Mac
-
-Use Xcode, Python 3, and a development-signed app on a paired iPhone. The tester must turn on Live review before starting. Record the start time on the Mac just before the pass. Set DEVICE and BUNDLE_ID to the selected device identifier and the QA app's bundle identifier.
+The [skill](skills/debuggah/SKILL.md) helps an agent integrate the package, review a video, or follow a test on a paired Mac. The app works without it.
 
 ```sh
-START=$(date +%s)
-PRIVATE_DIR=$(mktemp -d)
-python3 skills/debuggah/scripts/review.py --device "$DEVICE" --bundle-id "$BUNDLE_ID" --since "$START" --output "$PRIVATE_DIR"
+git clone https://github.com/kbdevs/debuggah.git
+cd debuggah
+./install-skill.sh
 ```
 
-Run the last command again with the same values for the next batch. It uses Xcode's devicectl to copy finished clips from Library/Caches/Debuggah. Each folder contains mic.caf, timestamped JPEGs, and a local note.json. Image names give seconds within that clip. A folder ending in `_end` marks the last clip on a normal stop. Live review turns off when the recording ends.
+Keep the clone in place. The installer links the skill into `$CODEX_HOME/skills` or `~/.codex/skills`. Open a new Codex session in your app repository and try one of these requests.
 
-Pillow adds a contact sheet. The optional `--transcribe` flag uses FFmpeg, openai-whisper, and a model already cached in ~/.cache/whisper. The reader runs locally. No API key is required. The [skill](skills/debuggah/SKILL.md) describes how to use the reader with a command watcher.
+> Use $debuggah to add recording to our QA build. Verify that Release and production backends have no recording controls.
 
-The app checks for cached clips older than 15 minutes when the app becomes active and during live recording. iOS may clear caches sooner. Deleting a video removes its clips on the device. Copies already on the Mac remain there until you remove them. Avoid recording real accounts, passwords, or private conversations.
+> Use $debuggah to review the attached MP4. Give me the timestamp, gesture, expected behavior, and actual result for each issue.
 
-## Try the demo
+> Use $debuggah to follow the next 15 minutes of my test on the paired iPhone. Investigate each issue as I describe it. Leave the app running.
 
-Install XcodeGen. From Examples/Demo run `xcodegen generate`, then open DebuggahDemo.xcodeproj. The sample uses the local package. It has a tap counter, a swipe, a text field, and a drag target. To test capture and permissions, sign the demo with your team and run it on a physical iPhone.
+## What stays on the device
 
-From the package root, run the following checks with a simulator available in Xcode.
+| Data | Where it goes |
+| --- | --- |
+| Full MP4 | The app keeps it in `Application Support/Debuggah`, excluded from backups. You control sharing and deletion. |
+| Live review clips | When enabled, the app writes microphone audio and timestamped images in ten-second batches. The [Mac reader](docs/live-review.md) copies closed batches over the paired device connection. Live review resets after the take. |
+| Mac copies | Clips and optional transcripts stay in the directory you choose. Deleting the phone copy leaves the Mac copy intact. |
 
-```sh
-xcodebuild -scheme Debuggah -destination "platform=iOS Simulator,id=$SIMULATOR_ID" test
-python3 -m unittest discover -s Tests -p 'test*.py'
-```
+Debuggah has no upload service. ReplayKit captures the screen and microphone. The camera stays off and the writer skips app audio. Your microphone can still pick up the speaker and nearby voices. System windows, keyboards, and protected video can be missing from a recording.
+
+**If the app crashes**, open Debuggah and look for **Interrupted**. The writer saves one-second movie fragments. A crash can cost the last fragment or leave a file that cannot play. Keep a copy of the original before trying to recover it.
+
+[Demo instructions](Examples/Demo/README.md) · [Live review and troubleshooting](docs/live-review.md) · [Contributor and agent guide](AGENTS.md)
