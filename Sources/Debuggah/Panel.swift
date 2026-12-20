@@ -8,28 +8,16 @@ struct Panel: View {
     @State private var playing: Take?
     @State private var removal: Take?
 
-    private var appName: String {
-        let info = Bundle.main.infoDictionary
-        return (info?["CFBundleDisplayName"] ?? info?["CFBundleName"]) as? String ?? "This app"
-    }
-
     var body: some View {
         NavigationStack {
             List {
                 Section {
-                    Label(appName, systemImage: "iphone")
-                        .font(.headline)
-                    Label("Screen and microphone", systemImage: "waveform")
                     Toggle(isOn: $recorder.touches) {
                         Label("Show taps and swipes", systemImage: "hand.tap")
                     }
                     Toggle(isOn: $recorder.live) {
                         Label("Live review on Mac", systemImage: "laptopcomputer")
                     }
-                } footer: {
-                    Text(recorder.live
-                         ? "Your paired Mac can copy short audio clips and screen images. Copies remain on the Mac."
-                         : "Videos stay in this app until you share or delete them. Keep private details off screen.")
                 }
                 .disabled(recorder.phase != .idle)
 
@@ -39,8 +27,7 @@ struct Panel: View {
 
                 if recorder.takes.isEmpty && recorder.phase == .idle && recorder.message == nil {
                     Section {
-                        ContentUnavailableView("No recordings yet", systemImage: "film.stack",
-                            description: Text("Play, share, or delete your videos here after you stop recording."))
+                        ContentUnavailableView("No recordings yet", systemImage: "film.stack")
                             .padding(.vertical, 10)
                             .listRowBackground(Color.clear)
                     }
@@ -53,9 +40,7 @@ struct Panel: View {
                                         Image(systemName: "play.circle").font(.title2)
                                         VStack(alignment: .leading) {
                                             Text(take.date.formatted(date: .abbreviated, time: .shortened))
-                                                .foregroundStyle(.primary)
                                             Text(ByteCountFormatter.string(fromByteCount: take.bytes, countStyle: .file))
-                                                .foregroundStyle(.secondary)
                                             if take.interrupted {
                                                 Text("Interrupted · May be incomplete").foregroundStyle(.orange)
                                             }
@@ -69,41 +54,39 @@ struct Panel: View {
                                     .accessibilityLabel("Delete video")
                             }
                             .buttonStyle(.borderless)
+                            .tint(.primary)
                             .padding(.vertical, 4)
                         }
                     }
                 }
             }
+            .contentMargins(.top, 8, for: .scrollContent)
             .safeAreaInset(edge: .bottom) {
-                VStack(spacing: 14) {
-                    Text("Drag the timer to move it. Tap it or leave the app to stop.")
-                        .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
-                    Button {
-                        if recorder.phase == .active {
-                            recorder.stop()
-                        } else {
-                            Task { await recorder.start() }
-                        }
-                    } label: {
-                        Group {
-                            switch recorder.phase {
-                            case .idle: Label("Start recording", systemImage: "record.circle")
-                            case .requesting: Label("Waiting for permission", systemImage: "mic")
-                            case .active: Label("Stop and save", systemImage: "stop.circle")
-                            case .saving: Label("Saving video", systemImage: "square.and.arrow.down")
-                            }
-                        }
-                        .font(.headline).frame(maxWidth: .infinity).padding(.vertical, 4)
+                Button {
+                    if recorder.phase == .active {
+                        recorder.stop()
+                    } else {
+                        Task { await recorder.start() }
                     }
-                    .disabled(recorder.phase == .requesting || recorder.phase == .saving)
-                    .buttonStyle(.borderedProminent).controlSize(.large).buttonBorderShape(.capsule)
-                    .tint(.red)
-                    .accessibilityIdentifier("debuggah.record")
+                } label: {
+                    Group {
+                        switch recorder.phase {
+                        case .idle: Label("Start recording", systemImage: "record.circle")
+                        case .requesting: Label("Waiting for permission", systemImage: "mic")
+                        case .active: Label("Stop and save", systemImage: "stop.circle")
+                        case .saving: Label("Saving video", systemImage: "square.and.arrow.down")
+                        }
+                    }
+                    .font(.headline).frame(maxWidth: .infinity).padding(.vertical, 4)
                 }
+                .disabled(recorder.phase == .requesting || recorder.phase == .saving)
+                .buttonStyle(.borderedProminent).controlSize(.large).buttonBorderShape(.capsule)
+                .tint(.red)
+                .accessibilityIdentifier("debuggah.record")
                 .padding(20)
-                .background(.regularMaterial)
             }
             .navigationTitle("Debuggah")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() }
                 .disabled(recorder.phase == .requesting) } }
             .interactiveDismissDisabled(recorder.phase == .requesting)

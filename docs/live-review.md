@@ -2,7 +2,7 @@
 
 A tester can keep using the app while you review their last gesture. With **Live review on Mac** enabled, Debuggah closes a batch about every ten seconds. Each batch contains microphone audio and up to one image per second. The full MP4 stays on the phone.
 
-<img src="images/live-review.png" alt="Debuggah controls with Live review on Mac switched on" width="270">
+<img src="images/live-review.png" alt="Debuggah with both switches on and one saved recording below them" width="270">
 
 ## Before recording
 
