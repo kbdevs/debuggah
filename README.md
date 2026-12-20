@@ -25,12 +25,12 @@ Keep the video on your phone, share a take, or turn on **Live review on Mac** so
 
 <table>
 <tr>
-<td width="33%"><img src="docs/images/demo.png" alt="Demo Studio with a tap counter, swipe card, note field, and drag target"></td>
-<td width="33%"><img src="docs/images/controls.png" alt="Debuggah panel with tap trails on and Live review off"></td>
-<td width="33%"><img src="docs/images/live-review.png" alt="Dark mode with Live review on Mac enabled for this take"></td>
+<td width="33%"><img src="docs/images/demo.png" alt="Demo Studio with the Open Debuggah button below the gesture controls"></td>
+<td width="33%"><img src="docs/images/controls.png" alt="Debuggah with Show taps and swipes on, Live review off, and no recordings yet"></td>
+<td width="33%"><img src="docs/images/live-review.png" alt="Debuggah in dark mode with Live review enabled and one saved recording"></td>
 </tr>
 <tr>
-<td valign="top"><b>1. Open the controls</b><br>Shake the phone or hold two fingers on the app for a second.</td>
+<td valign="top"><b>1. Open the controls</b><br>Tap <b>Open Debuggah</b> in the demo, shake the phone, or hold two fingers on the app for a second.</td>
 <td valign="top"><b>2. Choose what to show</b><br>Leave touch trails on to show the exact gesture that failed.</td>
 <td valign="top"><b>3. Choose who can follow</b><br>Enable Live review for this take if you want a paired Mac to copy short clips.</td>
 </tr>
